@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 검색엔진(구글 등)에 노출되지 않도록 하는 설정 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>molhay의 프로젝트</title>
+  <style>
+    /* ===== 디자인(모양) 부분 ===== */
+    body {
+      font-family: "Malgun Gothic", sans-serif;
+      background: #f3f4f8;
+      color: #222;
+      margin: 0;
+      padding: 48px 16px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    h1 { margin: 0; font-size: 28px; }
+    .sub { color: #777; margin: 8px 0 32px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      display: block;
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; color: #4f6bed; }
+    .card p { margin: 0; color: #666; font-size: 14px; line-height: 1.5; }
+    .card .date { margin-top: 12px; color: #aaa; font-size: 12px; }
+    footer { margin-top: 40px; color: #aaa; font-size: 13px; text-align: center; }
+    footer a { color: #888; }
+  </style>
+</head>
+<body>
+  <!-- ===== 화면에 보이는 부분 ===== -->
+  <div class="wrap">
+    <h1>🚀 molhay의 프로젝트</h1>
+    <p class="sub">바이브코딩으로 만든 것들을 모아 둔 곳이에요.</p>
+    <div class="grid" id="grid"></div>
+    <footer>
+      <a href="https://github.com/molhay?tab=repositories">GitHub에서 코드 보기</a>
+    </footer>
+  </div>
+
+  <script>
+    // ===== 동작 부분 =====
+
+    const USER = "molhay";
+    const grid = document.getElementById("grid");
+
+    // GitHub에 연결이 안 될 때 보여 줄 기본 목록
+    const fallback = [
+      { name: "my-todo", description: "바이브코딩 첫 프로젝트: 할 일 목록", homepage: "https://molhay.github.io/my-todo/" }
+    ];
+
+    // 프로젝트 카드 하나를 만들어 화면에 붙입니다
+    function addCard(p) {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = p.homepage || `https://${USER}.github.io/${p.name}/`;
+
+      const title = document.createElement("h2");
+      title.textContent = p.name;
+      const desc = document.createElement("p");
+      desc.textContent = p.description || "설명이 아직 없어요";
+      a.append(title, desc);
+
+      if (p.created_at) {
+        const date = document.createElement("div");
+        date.className = "date";
+        date.textContent = new Date(p.created_at).toLocaleDateString("ko-KR") + " 만듦";
+        a.append(date);
+      }
+      grid.append(a);
+    }
+
+    // GitHub에서 웹페이지가 있는 저장소를 자동으로 불러옵니다
+    // (새 프로젝트를 올리면 이 페이지를 고치지 않아도 저절로 추가돼요)
+    fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=created`)
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(repos => {
+        const projects = repos.filter(r => r.has_pages && r.name !== `${USER}.github.io`);
+        (projects.length ? projects : fallback).forEach(addCard);
+      })
+      .catch(() => fallback.forEach(addCard));
+  </script>
+</body>
+</html>

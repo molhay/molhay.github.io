@@ -3,99 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 검색엔진(구글 등)에 노출되지 않도록 하는 설정 -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>molhay의 프로젝트</title>
+  <title>손해사정사 양준철 | 진단비 · 후유장해 · 수술비</title>
+  <meta name="description" content="2004년 보험사 입사 때부터 손해사정 한 길. 보험사 보상실무 18년. 진단비, 후유장해, 수술비 분쟁 사례를 블로그에서 소개합니다.">
+  <!-- 카카오톡·문자로 링크를 보낼 때 보이는 미리보기 -->
+  <meta property="og:title" content="손해사정사 양준철">
+  <meta property="og:description" content="2004년부터 손해사정 · 보험사 보상실무 18년 | 진단비 · 후유장해 · 수술비">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://molhay.github.io/">
+  <meta property="og:image" content="https://molhay.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://molhay.github.io/">
+  <!-- 검색엔진이 이해하는 소개 정보 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "손해사정사 양준철",
+    "description": "2004년 보험사 입사 때부터 손해사정 한 길, 보험사 보상실무 18년. 진단비, 후유장해, 수술비 분쟁.",
+    "url": "https://molhay.github.io/",
+    "image": "https://molhay.github.io/og.png",
+    "areaServed": "KR",
+    "knowsAbout": ["손해사정", "진단비", "후유장해", "수술비", "보험금 청구"],
+    "sameAs": ["https://blog.naver.com/jcstorying"],
+    "founder": { "@type": "Person", "name": "양준철", "jobTitle": "손해사정사" }
+  }
+  </script>
   <style>
-    /* ===== 디자인(모양) 부분 ===== */
-    body {
-      font-family: "Malgun Gothic", sans-serif;
-      background: #f3f4f8;
-      color: #222;
-      margin: 0;
-      padding: 48px 16px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1d2a22; background: #f4f7f3; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+    /* 상단 소개 */
+    header { background: #17592c; color: #fff; padding: 64px 0 56px; }
+    header .role { font-size: 15px; letter-spacing: 2px; color: #c9e6a8; font-weight: 700; }
+    header h1 { font-size: 40px; margin-top: 10px; letter-spacing: -1px; }
+    header .career { margin-top: 14px; font-size: 18px; color: #dcebd9; }
+    header .career b { color: #fff; }
+    header .btns { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-size: 16px; font-weight: 700; }
+    .btn.main { background: #fff; color: #17592c; }
+    .btn.sub { border: 2px solid #c9e6a8; color: #fff; background: none; font-family: inherit; cursor: pointer; }
+    .btn:hover { opacity: .9; }
+
+    section { padding: 44px 0 8px; }
+    h2 { font-size: 22px; margin-bottom: 18px; letter-spacing: -0.5px; }
+
+    /* 주요 분야 */
+    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .field { background: #fff; border-radius: 14px; padding: 20px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .field b { font-size: 18px; color: #1f7a3a; display: block; }
+    .field p { font-size: 14.5px; color: #5d6a63; margin-top: 6px; }
+
+    /* 블로그 글 */
+    .posts { display: flex; flex-direction: column; gap: 12px; }
+    .post { display: block; background: #fff; border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(0,0,0,.04); transition: transform .15s; }
+    .post:hover { transform: translateY(-2px); }
+    .post .cat { display: inline-block; font-size: 12.5px; font-weight: 700; color: #1f7a3a; background: #e3f0dc; border-radius: 20px; padding: 2px 10px; }
+    .post b { display: block; font-size: 17px; margin-top: 8px; line-height: 1.45; }
+    .post p { font-size: 14.5px; color: #5d6a63; margin-top: 6px; }
+    .more { display: block; text-align: center; margin-top: 16px; font-size: 15px; color: #1f7a3a; font-weight: 700; }
+
+    /* 상담 안내 */
+    .contact { background: #fff; border-radius: 16px; padding: 28px 26px; margin-top: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .contact p { font-size: 16px; color: #33443a; }
+    .contact .btn.main { background: #1f7a3a; color: #fff; margin-top: 18px; }
+
+    footer { text-align: center; font-size: 13px; color: #8a978f; padding: 40px 0 50px; }
+
+    @media (max-width: 600px) {
+      header { padding: 48px 0 40px; }
+      header h1 { font-size: 32px; }
+      .fields { grid-template-columns: 1fr; }
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    h1 { margin: 0; font-size: 28px; }
-    .sub { color: #777; margin: 8px 0 32px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      display: block;
-      background: white;
-      border-radius: 14px;
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    }
-    .card h2 { margin: 0 0 8px; font-size: 18px; color: #4f6bed; }
-    .card p { margin: 0; color: #666; font-size: 14px; line-height: 1.5; }
-    .card .date { margin-top: 12px; color: #aaa; font-size: 12px; }
-    footer { margin-top: 40px; color: #aaa; font-size: 13px; text-align: center; }
-    footer a { color: #888; }
   </style>
 </head>
 <body>
-  <!-- ===== 화면에 보이는 부분 ===== -->
+
+<header>
   <div class="wrap">
-    <h1>🚀 molhay의 프로젝트</h1>
-    <p class="sub">바이브코딩으로 만든 것들을 모아 둔 곳이에요.</p>
-    <div class="grid" id="grid"></div>
-    <footer>
-      <a href="https://github.com/molhay?tab=repositories">GitHub에서 코드 보기</a>
-    </footer>
+    <p class="role">손해사정사</p>
+    <h1>양준철</h1>
+    <p class="career">2004년 보험사 입사 때부터 손해사정 한 길<br><b>보험사 보상실무 18년</b></p>
+    <div class="btns">
+      <a class="btn main" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 바로가기</a>
+      <a class="btn sub" href="#posts">최근 사례 보기</a>
+      <button class="btn sub" id="copyBtn" type="button">링크 복사</button>
+    </div>
   </div>
+</header>
 
-  <script>
-    // ===== 동작 부분 =====
+<main class="wrap">
 
-    const USER = "molhay";
-    const grid = document.getElementById("grid");
+  <section>
+    <h2>주요 분야</h2>
+    <div class="fields">
+      <div class="field"><b>진단비</b><p>암 · 뇌혈관 · 심혈관 진단비 분쟁</p></div>
+      <div class="field"><b>후유장해</b><p>골절 · 인대 · 척추 장해 평가</p></div>
+      <div class="field"><b>수술비</b><p>수술비 부지급 · 과소 지급</p></div>
+    </div>
+  </section>
 
-    // GitHub에 연결이 안 될 때 보여 줄 기본 목록
-    const fallback = [
-      { name: "my-todo", description: "바이브코딩 첫 프로젝트: 할 일 목록", homepage: "https://molhay.github.io/my-todo/" }
-    ];
+  <section id="posts">
+    <h2>최근 블로그 글</h2>
+    <div class="posts">
+      <a class="post" href="https://blog.naver.com/jcstorying/224506297618" target="_blank" rel="noopener">
+        <span class="cat">수술비</span>
+        <b>이엽성 대동맥판막 보험금, '선천성 수술 1개'로 끝난 수술비를 4개 보험사 모두에서 다시 받은 사례</b>
+        <p>약 4개월, 수차례 분쟁 끝에 청구한 4개 보험사 모두 보상</p>
+      </a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224505125997" target="_blank" rel="noopener">
+        <span class="cat">후유장해</span>
+        <b>척추압박골절 후유장해, 보험사가 장해율을 깎는 3가지 이유와 대응</b>
+        <p>압박률 15 · 30 · 50% 기준과 실제 사례</p>
+      </a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224503979579" target="_blank" rel="noopener">
+        <span class="cat">후유장해</span>
+        <b>십자인대파열 후유장해, 1mm가 장해율을 가르는 이유</b>
+        <p>동요장해 판정기준과 장해진단서 사례</p>
+      </a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224502558450" target="_blank" rel="noopener">
+        <span class="cat">진단비</span>
+        <b>GIST 암진단비, 양성(D13) 진단서가 일반암(C17)으로 바뀐 지급사례</b>
+        <p>가입일과 진단일, 두 날짜가 가른 결과</p>
+      </a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224501779825" target="_blank" rel="noopener">
+        <span class="cat">진단비</span>
+        <b>뇌경색 진단비, 진단서에 없던 급성 뇌경색 찾아 받은 지급사례</b>
+        <p>판독지의 한 줄에서 시작된 진단비</p>
+      </a>
+    </div>
+    <a class="more" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 전체 글 보기 →</a>
+  </section>
 
-    // 프로젝트 카드 하나를 만들어 화면에 붙입니다
-    function addCard(p) {
-      const a = document.createElement("a");
-      a.className = "card";
-      a.href = p.homepage || `https://${USER}.github.io/${p.name}/`;
+  <section>
+    <h2>상담 안내</h2>
+    <div class="contact">
+      <p>보험금이 거절되었거나 생각보다 적게 나왔다면, 블로그의 <b>톡톡</b> 또는 댓글로 남겨 주십시오.</p>
+      <a class="btn main" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기</a>
+    </div>
+  </section>
 
-      const title = document.createElement("h2");
-      title.textContent = p.name;
-      const desc = document.createElement("p");
-      desc.textContent = p.description || "설명이 아직 없어요";
-      a.append(title, desc);
+</main>
 
-      if (p.created_at) {
-        const date = document.createElement("div");
-        date.className = "date";
-        date.textContent = new Date(p.created_at).toLocaleDateString("ko-KR") + " 만듦";
-        a.append(date);
-      }
-      grid.append(a);
-    }
+<footer>© 손해사정사 양준철</footer>
 
-    // GitHub에서 웹페이지가 있는 저장소를 자동으로 불러옵니다
-    // (새 프로젝트를 올리면 이 페이지를 고치지 않아도 저절로 추가돼요)
-    fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=created`)
-      .then(res => res.ok ? res.json() : Promise.reject())
-      .then(repos => {
-        const projects = repos.filter(r => r.has_pages && r.name !== `${USER}.github.io`);
-        (projects.length ? projects : fallback).forEach(addCard);
-      })
-      .catch(() => fallback.forEach(addCard));
-  </script>
+<script>
+  // 링크 복사: 카카오톡이나 문자로 붙여넣어 보내기 쉽게
+  document.getElementById("copyBtn").addEventListener("click", async (e) => {
+    const url = "https://molhay.github.io/";
+    try { await navigator.clipboard.writeText(url); }
+    catch { const t = document.createElement("textarea"); t.value = url; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    e.target.textContent = "복사됨 ✓";
+    setTimeout(() => (e.target.textContent = "링크 복사"), 1800);
+  });
+</script>
+
 </body>
 </html>

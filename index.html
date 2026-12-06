@@ -61,7 +61,9 @@
     .brand { font-family: var(--serif); color: #f3efe4; font-size: 17px; letter-spacing: .5px; }
     .brand em { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 3px; margin-left: 10px; font-family: var(--sans); }
     nav ul { list-style: none; display: flex; gap: 28px; }
-    nav ul a { color: #cdd6cf; font-size: 14px; letter-spacing: .3px; }
+    nav ul a { color: #cdd6cf; font-size: 14px; letter-spacing: .3px; white-space: nowrap; }
+    nav .brand, nav .cta { white-space: nowrap; }
+    section, header { scroll-margin-top: 70px; }
     nav ul a:hover { color: #fff; }
     nav .cta { color: var(--forest); background: var(--gold); font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 2px; }
 
@@ -82,9 +84,10 @@
     .btn.line { border: 1px solid rgba(243,239,228,.35); color: #f3efe4; background: transparent; }
     .btn.line:hover { border-color: var(--gold); color: var(--gold); }
     .portrait { position: relative; justify-self: end; width: 100%; max-width: 330px; }
-    .portrait:before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid rgba(184,154,94,.55); }
+    .portrait .ph { position: relative; }
+    .portrait .ph:before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid rgba(184,154,94,.55); }
     .portrait img { position: relative; display: block; width: 100%; height: auto; filter: saturate(.92); }
-    .portrait figcaption { position: relative; margin-top: 18px; font-family: var(--serif); font-size: 22px; }
+    .portrait figcaption { position: relative; margin-top: 30px; font-family: var(--serif); font-size: 22px; }
     .portrait figcaption small { display: block; font-family: var(--sans); font-size: 13px; color: var(--sage); letter-spacing: 2px; margin-top: 2px; }
 
     /* 경력 숫자 */
@@ -178,8 +181,14 @@
     .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
     .rv.on { opacity: 1; transform: none; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1100px) {
+      .brand em { display: none; }
+      nav ul { gap: 20px; }
+    }
+    @media (max-width: 920px) {
       nav ul { display: none; }
+    }
+    @media (max-width: 860px) {
       .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 60px; padding-bottom: 70px; }
       .portrait { justify-self: start; max-width: 230px; margin-left: 16px; }
       .hero h1 { font-size: 32px; }
@@ -231,7 +240,7 @@
       </div>
     </div>
     <figure class="portrait">
-      <img src="profile.png" alt="손해사정사 양준철" width="378" height="378">
+      <div class="ph"><img src="profile.png" alt="손해사정사 양준철" width="378" height="378"></div>
       <figcaption>양준철<small>손해사정사</small></figcaption>
     </figure>
   </div>

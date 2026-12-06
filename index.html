@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>손해사정사 양준철 | 신체손해사정 · 상해 · 질병 · 운전자 · 근재 · 배상책임 · 자동차(대인)</title>
-  <meta name="description" content="2004년 보험사 입사 때부터 손해사정 한 길. 보험사 보상실무 18년. 상해(개인·자동차·산재·근재·배상) 사고와 질병 사고의 사망·장해·진단비·수술비·고지의무 위반 등 신체손해사정 사례를 블로그에서 소개합니다.">
-  <!-- 카카오톡·문자로 링크를 보낼 때 보이는 미리보기 -->
+  <meta name="description" content="2004년 보험사 입사 때부터 손해사정 한 길, 보험사 보상실무 18년. 상해(개인·자동차·산재·근재·배상) 사고와 질병 사고의 사망·장해·진단비·수술비·고지의무 위반 등 신체손해사정.">
   <meta property="og:title" content="손해사정사 양준철">
   <meta property="og:description" content="2004년부터 손해사정 · 보험사 보상실무 18년 | 신체손해사정 (상해 · 질병 · 운전자 · 근재 · 배책 · 자동차 대인)">
   <meta property="og:type" content="website">
@@ -18,7 +17,6 @@
   <link rel="canonical" href="https://molhay.github.io/">
   <meta name="naver-site-verification" content="e8e76c11113f411579adfa365ad9513d97c4618e">
   <meta name="google-site-verification" content="mjDgZPFr9lGyXYI_1j7oKVoKxSaWdra0CvQu-zp6-sw">
-  <!-- 검색엔진이 이해하는 소개 정보 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,117 +31,256 @@
     "founder": { "@type": "Person", "name": "양준철", "jobTitle": "손해사정사" }
   }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #14211a;
+      --forest: #10291d;
+      --forest2: #173a29;
+      --green: #2f6b47;
+      --sage: #8fae96;
+      --gold: #b89a5e;
+      --ivory: #f7f4ec;
+      --paper: #fffdf8;
+      --line: #e4dfd2;
+      --muted: #69736c;
+      --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+      --sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1d2a22; background: #f4f7f3; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--ivory); line-height: 1.75; word-break: keep-all; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
 
-    /* 상단 소개: 밝은 배경 + 프로필 사진 */
-    header { position: relative; overflow: hidden; background: linear-gradient(120deg, #ffffff 0%, #f1f7ee 55%, #dcefd2 100%); padding: 56px 0 0; border-bottom: 1px solid #e1e9de; }
-    header:before { content: ""; position: absolute; right: -140px; top: -160px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(31,122,58,.10), rgba(31,122,58,0) 70%); }
-    .hero { position: relative; display: flex; align-items: center; gap: 36px; padding-bottom: 52px; }
-    .hero .txt { flex: 1; }
-    header .role { display: inline-block; font-size: 13.5px; letter-spacing: 2px; color: #1f7a3a; font-weight: 800; background: #fff; border: 1px solid #cfe3c6; border-radius: 30px; padding: 5px 14px; }
-    header h1 { font-size: 46px; margin-top: 14px; letter-spacing: -1.5px; color: #142a1c; line-height: 1.15; }
-    header h1 small { font-size: 22px; font-weight: 700; color: #4a5a50; margin-left: 6px; letter-spacing: 0; }
-    header .career { margin-top: 14px; font-size: 17px; color: #4a5a50; }
-    header .career b { color: #142a1c; }
-    .stats { display: flex; gap: 0; margin-top: 22px; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(23,89,44,.08); width: fit-content; }
-    .stats div { padding: 12px 22px; text-align: center; }
-    .stats div + div { border-left: 1px solid #e6ede3; }
-    .stats b { display: block; font-size: 24px; color: #17592c; line-height: 1.2; }
-    .stats .lb { font-size: 12.5px; color: #6b7a70; }
-    header .btns { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; }
-    .btn.main { background: #17592c; color: #fff; box-shadow: 0 6px 16px rgba(23,89,44,.25); }
-    .btn.sub { border: 1.5px solid #b9d4ae; color: #17592c; background: #fff; font-family: inherit; cursor: pointer; }
-    .btn:hover { opacity: .9; }
-    .photo { flex: none; width: 250px; position: relative; }
-    .photo:before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border-radius: 28px; background: #a9d48a; opacity: .45; }
-    .photo img { position: relative; display: block; width: 100%; height: auto; border-radius: 28px; border: 6px solid #fff; box-shadow: 0 14px 34px rgba(23,89,44,.18); }
+    /* 상단 메뉴 */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(16,41,29,.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(184,154,94,.25); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .brand { font-family: var(--serif); color: #f3efe4; font-size: 17px; letter-spacing: .5px; }
+    .brand em { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 3px; margin-left: 10px; font-family: var(--sans); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { color: #cdd6cf; font-size: 14px; letter-spacing: .3px; }
+    nav ul a:hover { color: #fff; }
+    nav .cta { color: var(--forest); background: var(--gold); font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 2px; }
 
-    section { padding: 44px 0 8px; }
-    h2 { font-size: 22px; margin-bottom: 18px; letter-spacing: -0.5px; }
-    h2 .h2sub { font-size: 14px; font-weight: 700; color: #1f7a3a; background: #e3f0dc; border-radius: 20px; padding: 3px 12px; margin-left: 8px; vertical-align: middle; }
+    /* 첫 화면 */
+    .hero { background: radial-gradient(ellipse at 85% 20%, #22513a 0%, rgba(34,81,58,0) 55%), linear-gradient(160deg, var(--forest) 0%, #0c2016 100%); color: #f3efe4; overflow: hidden; position: relative; }
+    .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 92px; padding-bottom: 96px; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 12.5px; letter-spacing: 4px; font-weight: 500; }
+    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.38; letter-spacing: -1px; margin-top: 26px; }
+    .hero h1 span { color: #d9c79c; }
+    .hero .lead { margin-top: 26px; font-size: 16.5px; color: #b9c6bd; max-width: 520px; }
+    .hero .lead b { color: #f3efe4; font-weight: 500; }
+    .hero .actions { margin-top: 38px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; font-size: 15px; font-weight: 500; border-radius: 2px; letter-spacing: .2px; transition: background .2s, color .2s; cursor: pointer; font-family: inherit; border: 0; }
+    .btn.gold { background: var(--gold); color: var(--forest); font-weight: 700; }
+    .btn.gold:hover { background: #cbb075; }
+    .btn.line { border: 1px solid rgba(243,239,228,.35); color: #f3efe4; background: transparent; }
+    .btn.line:hover { border-color: var(--gold); color: var(--gold); }
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 330px; }
+    .portrait:before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid rgba(184,154,94,.55); }
+    .portrait img { position: relative; display: block; width: 100%; height: auto; filter: saturate(.92); }
+    .portrait figcaption { position: relative; margin-top: 18px; font-family: var(--serif); font-size: 22px; }
+    .portrait figcaption small { display: block; font-family: var(--sans); font-size: 13px; color: var(--sage); letter-spacing: 2px; margin-top: 2px; }
 
-    /* 주요 분야 */
-    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .field { background: #fff; border-radius: 14px; padding: 20px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
-    .field b { font-size: 18px; color: #1f7a3a; display: block; }
-    .field p { font-size: 14.5px; color: #5d6a63; margin-top: 6px; }
-    .ins { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .ins span { background: #17592c; color: #fff; font-size: 14px; font-weight: 700; border-radius: 20px; padding: 6px 14px; }
-    .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grp { background: #fff; border-radius: 14px; padding: 22px 22px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
-    .grp .gt { display: block; font-size: 19px; color: #1f7a3a; padding-bottom: 10px; border-bottom: 1px solid #e3ebe5; margin-bottom: 8px; }
-    .grp .gt small { display: table; font-size: 15px; color: #fff; background: #17592c; font-weight: 800; border-radius: 6px; padding: 3px 12px; margin-top: 8px; }
-    .grp ul { list-style: none; }
-    .grp li { font-size: 15px; padding: 6px 0 6px 16px; position: relative; color: #26352c; }
-    .grp li:before { content: ""; position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; border-radius: 50%; background: #8cc63f; }
-    .grp li.etc { color: #5d6a63; font-size: 14px; }
+    /* 경력 숫자 */
+    .facts { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { padding: 34px 10px 30px; text-align: center; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact b { display: block; font-family: var(--serif); font-size: 34px; color: var(--forest2); font-weight: 700; line-height: 1.2; }
+    .fact b small { font-size: 17px; margin-left: 2px; }
+    .fact > span { font-size: 13.5px; color: var(--muted); letter-spacing: .3px; }
 
-    /* 블로그 글 */
-    .posts { display: flex; flex-direction: column; gap: 12px; }
-    .post { display: block; background: #fff; border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(0,0,0,.04); transition: transform .15s; }
-    .post:hover { transform: translateY(-2px); }
-    .post .cat { display: inline-block; font-size: 12.5px; font-weight: 700; color: #1f7a3a; background: #e3f0dc; border-radius: 20px; padding: 2px 10px; }
-    .post b { display: block; font-size: 17px; margin-top: 8px; line-height: 1.45; }
-    .post p { font-size: 14.5px; color: #5d6a63; margin-top: 6px; }
-    .more { display: block; text-align: center; margin-top: 16px; font-size: 15px; color: #1f7a3a; font-weight: 700; }
+    /* 공통 섹션 */
+    section { padding: 104px 0; }
+    .sec-head { margin-bottom: 52px; }
+    .sec-head .no { font-family: var(--serif); color: var(--gold); font-size: 14px; letter-spacing: 3px; }
+    .sec-head h2 { font-family: var(--serif); font-size: 32px; line-height: 1.45; letter-spacing: -.6px; margin-top: 10px; font-weight: 700; }
+    .sec-head p { margin-top: 14px; color: var(--muted); font-size: 16px; max-width: 600px; }
 
-    /* 상담 안내 */
-    .contact { background: #fff; border-radius: 16px; padding: 28px 26px; margin-top: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
-    .contact p { font-size: 16px; color: #33443a; }
-    .contact p.hint { font-size: 14.5px; color: #6b7a70; margin-top: 8px; }
-    .contact .btn.main { background: #1f7a3a; color: #fff; margin-top: 18px; }
+    /* 소개 */
+    .about .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
+    .about .story p { font-size: 16.5px; color: #36423b; }
+    .about .story p + p { margin-top: 18px; }
+    .about .story .sign { margin-top: 30px; font-family: var(--serif); font-size: 18px; color: var(--forest2); }
+    .points { border-top: 1px solid var(--ink); }
+    .point { display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .point i { font-style: normal; font-family: var(--serif); color: var(--gold); font-size: 15px; padding-top: 3px; }
+    .point b { font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+    .point p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 
-    footer { text-align: center; font-size: 13px; color: #8a978f; padding: 40px 0 50px; }
+    /* 업무 분야 */
+    .fields { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .ins span { border: 1px solid var(--forest2); color: var(--forest2); font-size: 14.5px; padding: 8px 18px; border-radius: 40px; font-weight: 500; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .col { background: var(--ivory); padding: 40px 38px 34px; position: relative; }
+    .col.dark { background: var(--forest2); color: #eef0e9; }
+    .col h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+    .col .tag { display: inline-block; margin-top: 10px; font-size: 13px; letter-spacing: 1px; color: var(--gold); }
+    .col ul { list-style: none; margin-top: 24px; border-top: 1px solid rgba(128,128,128,.25); }
+    .col li { padding: 13px 0; border-bottom: 1px solid rgba(128,128,128,.18); font-size: 16px; display: flex; justify-content: space-between; }
+    .col li:after { content: "—"; color: var(--gold); opacity: .7; }
+    .col li.etc { color: var(--muted); font-size: 14.5px; }
+    .col.dark li.etc { color: var(--sage); }
 
-    @media (max-width: 600px) {
-      header { padding: 32px 0 0; }
-      .hero { flex-direction: column-reverse; align-items: stretch; gap: 22px; padding-bottom: 36px; }
-      .photo { width: 160px; margin: 0 auto 0 0; }
-      .photo img { border-width: 4px; border-radius: 22px; }
-      .photo:before { border-radius: 22px; inset: 10px -10px -10px 10px; }
-      header h1 { font-size: 36px; }
-      .stats div { padding: 10px 16px; }
-      .groups { grid-template-columns: 1fr; }
+    /* 이런 때 */
+    .when .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .when .card { background: var(--paper); padding: 34px 30px 32px; }
+    .when .card .k { font-family: var(--serif); color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+    .when .card b { display: block; margin-top: 12px; font-size: 18px; letter-spacing: -.3px; line-height: 1.5; }
+    .when .card p { margin-top: 10px; color: var(--muted); font-size: 14.8px; }
+    .note { margin-top: 26px; font-size: 14.5px; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--gold); }
+
+    /* 진행 절차 */
+    .process { background: var(--forest); color: #eef0e9; }
+    .process .sec-head p { color: #a9b8ae; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
+    .step { padding: 0 26px 0 0; position: relative; }
+    .step .n { font-family: var(--serif); font-size: 46px; color: var(--gold); line-height: 1; opacity: .9; }
+    .step .bar { height: 1px; background: rgba(184,154,94,.4); margin: 22px 0 22px; }
+    .step b { font-size: 18px; font-weight: 700; }
+    .step p { margin-top: 10px; color: #a9b8ae; font-size: 14.8px; }
+    .process .foot { margin-top: 48px; font-size: 14.5px; color: #a9b8ae; }
+
+    /* 글 */
+    .posts { border-top: 1px solid var(--ink); }
+    .post { display: grid; grid-template-columns: 120px 1fr 30px; gap: 20px; align-items: center; padding: 24px 4px; border-bottom: 1px solid var(--line); transition: padding .2s, background .2s; }
+    .post:hover { background: var(--paper); padding-left: 14px; }
+    .post .cat { font-size: 13px; color: var(--green); letter-spacing: .5px; }
+    .post b { font-size: 17px; font-weight: 500; line-height: 1.55; display: block; }
+    .post small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .post .ar { color: var(--gold); font-size: 18px; text-align: right; }
+    .more { display: inline-block; margin-top: 28px; font-size: 15px; color: var(--forest2); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+    /* 상담 */
+    .consult { background: var(--paper); border-top: 1px solid var(--line); }
+    .consult .box { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
+    .consult h2 { font-family: var(--serif); font-size: 32px; line-height: 1.45; letter-spacing: -.6px; }
+    .consult p { margin-top: 18px; color: #36423b; font-size: 16px; }
+    .consult .ex { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+    .consult .side { background: var(--forest2); color: #eef0e9; padding: 38px 34px; }
+    .consult .side b { font-family: var(--serif); font-size: 20px; }
+    .consult .side p { color: #a9b8ae; font-size: 14.5px; margin-top: 10px; }
+    .consult .side .btn { margin-top: 24px; width: 100%; justify-content: center; }
+    .consult .side .copy { margin-top: 10px; width: 100%; justify-content: center; }
+
+    footer { background: #0c2016; color: #7f9186; font-size: 13px; padding: 40px 0 46px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer b { color: #cdd6cf; font-weight: 500; }
+
+    /* 스크롤 시 부드럽게 등장 */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .rv.on { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 60px; padding-bottom: 70px; }
+      .portrait { justify-self: start; max-width: 230px; margin-left: 16px; }
+      .hero h1 { font-size: 32px; }
+      .facts .wrap { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(3) { border-left: 0; }
+      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+      section { padding: 72px 0; }
+      .sec-head h2, .consult h2 { font-size: 26px; }
+      .about .wrap, .cols, .consult .box { grid-template-columns: 1fr; gap: 36px; }
+      .when .grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+      .post { grid-template-columns: 1fr 24px; gap: 6px 14px; }
+      .post .cat { grid-column: 1 / -1; }
+      .col { padding: 32px 26px 28px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 22px; }
+      .hero h1 { font-size: 28px; }
+      .steps { grid-template-columns: 1fr; }
+      .brand em { display: none; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap hero">
-    <div class="txt">
-      <p class="role">신체손해사정사</p>
-      <h1>양준철 <small>손해사정사</small></h1>
-      <p class="career">2004년 보험사 입사 때부터 손해사정 한 길</p>
-      <div class="stats">
-        <div><b>18년</b><span class="lb">보험사 보상실무</span></div>
-        <div><b>총 <span id="totalYears">22</span>년</b><span class="lb">손해사정 경력</span></div>
-      </div>
-      <div class="btns">
-        <a class="btn main" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 바로가기</a>
-        <a class="btn sub" href="#posts">최근 사례 보기</a>
-        <button class="btn sub" id="copyBtn" type="button">링크 복사</button>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">양준철 손해사정사<em>BODILY INJURY ADJUSTER</em></a>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#fields">업무 분야</a></li>
+      <li><a href="#when">상담이 필요한 때</a></li>
+      <li><a href="#process">진행 절차</a></li>
+      <li><a href="#posts">칼럼</a></li>
+    </ul>
+    <a class="cta" href="#consult">상담 안내</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">신체손해사정사</p>
+      <h1>보험사의 심사 기준을<br>18년 동안 안에서 다뤘습니다.<br><span>이제는 피해자 쪽에서 봅니다.</span></h1>
+      <p class="lead"><b>2004년 보험사 입사 때부터 손해사정 한 길.</b> 사망 · 장해 · 진단비처럼 결과가 큰 사고일수록, 보험사가 어디를 먼저 보는지 아는 사람이 처음부터 함께해야 합니다.</p>
+      <div class="actions">
+        <a class="btn gold" href="#consult">상담 안내 보기</a>
+        <a class="btn line" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 칼럼 →</a>
       </div>
     </div>
-    <div class="photo"><img src="profile.png" alt="손해사정사 양준철" width="378" height="378"></div>
+    <figure class="portrait">
+      <img src="profile.png" alt="손해사정사 양준철" width="378" height="378">
+      <figcaption>양준철<small>손해사정사</small></figcaption>
+    </figure>
   </div>
 </header>
 
-<main class="wrap">
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>2004</b><span>손해사정 시작</span></div>
+    <div class="fact"><b>18<small>년</small></b><span>보험사 보상실무</span></div>
+    <div class="fact"><b><span id="totalYears">22</span><small>년</small></b><span>총 손해사정 경력</span></div>
+    <div class="fact"><b>신체</b><span>손해사정 전문</span></div>
+  </div>
+</div>
 
-  <section>
-    <h2>주요 분야 <span class="h2sub">신체손해사정</span></h2>
-    <div class="ins">
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="no">01 — ABOUT</p>
+      <h2>심사하던 사람이,<br>이제 청구하는 쪽에 섭니다.</h2>
+    </div>
+    <div class="rv">
+      <div class="story">
+        <p>보험사 보상 담당자로 일한 18년 동안, 같은 사고가 서류 한 장 차이로 다르게 끝나는 장면을 수없이 봤습니다. 보험금은 다친 정도만으로 정해지지 않고, 그 사실이 서류와 의학적 근거로 어떻게 남았는지에 따라 달라집니다.</p>
+        <p>그래서 사건을 맡으면 처음부터 끝까지 직접 봅니다. 의무기록과 약관을 함께 놓고, 보험사가 문제 삼을 부분을 먼저 짚은 뒤 청구를 시작합니다.</p>
+        <p class="sign">손해사정사 양준철</p>
+      </div>
+      <div class="points" style="margin-top:40px">
+        <div class="point"><i>i.</i><div><b>보험사 실무를 아는 시선</b><p>심사 단계에서 무엇이 지급 보류와 삭감의 이유가 되는지 경험으로 압니다.</p></div></div>
+        <div class="point"><i>ii.</i><div><b>의학 자료 중심의 접근</b><p>진단서, 영상 판독지, 의무기록에서 근거를 찾아 손해사정서로 정리합니다.</p></div></div>
+        <div class="point"><i>iii.</i><div><b>한 사람이 끝까지</b><p>상담한 손해사정사가 자료 검토부터 결과 안내까지 직접 맡습니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fields" id="fields">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="no">02 — PRACTICE</p>
+      <h2>업무 분야</h2>
+      <p>사람의 몸에 생긴 손해, 신체손해사정을 다룹니다.</p>
+    </div>
+    <div class="ins rv">
       <span>개인보험 (상해 · 질병 · 운전자)</span><span>자동차보험 (대인)</span><span>산재사고</span><span>근재보험</span><span>배상책임보험</span>
     </div>
-    <div class="groups">
-      <div class="grp">
-        <b class="gt">상해 사고 <small>개인 · 자동차 · 산재 · 근재 · 배상</small></b>
+    <div class="cols">
+      <div class="col dark rv">
+        <h3>상해 사고</h3>
+        <span class="tag">개인 · 자동차 · 산재 · 근재 · 배상</span>
         <ul>
           <li>사망</li>
           <li>장해</li>
@@ -154,8 +291,9 @@
           <li class="etc">기타 분쟁건</li>
         </ul>
       </div>
-      <div class="grp">
-        <b class="gt">질병 사고</b>
+      <div class="col rv">
+        <h3>질병 사고</h3>
+        <span class="tag">개인보험</span>
         <ul>
           <li>사망</li>
           <li>장해</li>
@@ -165,52 +303,85 @@
         </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="posts">
-    <h2>최근 블로그 글</h2>
-    <div class="posts">
-      <a class="post" href="https://blog.naver.com/jcstorying/224506297618" target="_blank" rel="noopener">
-        <span class="cat">질병보험</span>
-        <b>이엽성 대동맥판막 보험금, '선천성 수술 1개'로 끝난 수술비를 4개 보험사 모두에서 다시 받은 사례</b>
-        <p>약 4개월, 수차례 분쟁 끝에 청구한 4개 보험사 모두 보상</p>
-      </a>
-      <a class="post" href="https://blog.naver.com/jcstorying/224505125997" target="_blank" rel="noopener">
-        <span class="cat">상해보험</span>
-        <b>척추압박골절 후유장해, 보험사가 장해율을 깎는 3가지 이유와 대응</b>
-        <p>압박률 15 · 30 · 50% 기준과 실제 사례</p>
-      </a>
-      <a class="post" href="https://blog.naver.com/jcstorying/224503979579" target="_blank" rel="noopener">
-        <span class="cat">상해보험</span>
-        <b>십자인대파열 후유장해, 1mm가 장해율을 가르는 이유</b>
-        <p>동요장해 판정기준과 장해진단서 사례</p>
-      </a>
-      <a class="post" href="https://blog.naver.com/jcstorying/224502558450" target="_blank" rel="noopener">
-        <span class="cat">질병보험</span>
-        <b>GIST 암진단비, 양성(D13) 진단서가 일반암(C17)으로 바뀐 지급사례</b>
-        <p>가입일과 진단일, 두 날짜가 가른 결과</p>
-      </a>
-      <a class="post" href="https://blog.naver.com/jcstorying/224501779825" target="_blank" rel="noopener">
-        <span class="cat">질병보험</span>
-        <b>뇌경색 진단비, 진단서에 없던 급성 뇌경색 찾아 받은 지급사례</b>
-        <p>판독지의 한 줄에서 시작된 진단비</p>
-      </a>
+<section class="when" id="when">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="no">03 — WHEN</p>
+      <h2>이런 연락을 받으셨다면,<br>답하기 전에 먼저 확인하십시오.</h2>
+    </div>
+    <div class="grid rv">
+      <div class="card"><span class="k">CASE A</span><b>장해가 남을 것 같은 부상</b><p>척추 · 상하지 골절, 십자인대 파열 수술 등. 장해 진단 시기와 평가 방법에 따라 결과가 달라집니다.</p></div>
+      <div class="card"><span class="k">CASE B</span><b>보험사 조사 · 현장심사 연락</b><p>조사자가 방문하거나 병원 기록을 요청하는 단계라면, 진행 방향을 미리 점검할 때입니다.</p></div>
+      <div class="card"><span class="k">CASE C</span><b>의료자문 동의서 요청</b><p>동의서에 서명하기 전에 어떤 내용을 자문하려는지부터 확인하는 것이 좋습니다.</p></div>
+      <div class="card"><span class="k">CASE D</span><b>지급 보류 · 심사 지연</b><p>안내 없이 심사가 길어진다면 보험사가 문제 삼는 지점이 있다는 뜻일 수 있습니다.</p></div>
+      <div class="card"><span class="k">CASE E</span><b>진단비 · 수술비 해당 여부 분쟁</b><p>암 · 뇌 · 심장 진단비, 수술비 등급처럼 코드와 기준 해석이 엇갈리는 경우입니다.</p></div>
+      <div class="card"><span class="k">CASE F</span><b>고지의무 위반 통보</b><p>계약 해지나 부지급 안내를 받았다면 통보 내용과 가입 당시 사정을 함께 살펴야 합니다.</p></div>
+    </div>
+    <p class="note rv">이미 거절이나 지급으로 종결된 건은 진행이 어려울 수 있습니다. 분쟁이 예상되거나 진행 중일 때 상담하시는 것이 좋습니다.</p>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="no">04 — PROCESS</p>
+      <h2>진행 절차</h2>
+      <p>사건마다 필요한 단계는 다르지만, 큰 흐름은 이렇습니다.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="n">01</div><div class="bar"></div><b>상담 · 사전 검토</b><p>사고 경위와 가입 보험을 듣고, 진행이 가능한 건인지 먼저 판단합니다.</p></div>
+      <div class="step"><div class="n">02</div><div class="bar"></div><b>자료 확인</b><p>의무기록, 영상 판독지, 약관을 확인하고 부족한 자료를 보완합니다.</p></div>
+      <div class="step"><div class="n">03</div><div class="bar"></div><b>손해사정서 작성 · 청구</b><p>근거를 정리한 손해사정서로 보험사에 청구합니다.</p></div>
+      <div class="step"><div class="n">04</div><div class="bar"></div><b>심사 대응 · 결과 안내</b><p>보험사 회신과 추가 요청에 대응하고, 결과를 안내해 드립니다.</p></div>
+    </div>
+    <p class="foot rv">합의가 필요한 사건은 변호사(법무법인) 위임으로 진행합니다.</p>
+  </div>
+</section>
+
+<section id="posts">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="no">05 — COLUMN</p>
+      <h2>현장 칼럼</h2>
+      <p>네이버 블로그에 정리한 사례와 기준입니다.</p>
+    </div>
+    <div class="posts rv">
+      <a class="post" href="https://blog.naver.com/jcstorying/224506297618" target="_blank" rel="noopener"><span class="cat">질병 · 수술비</span><div><b>이엽성 대동맥판막 보험금, '선천성 수술 1개'로 끝난 수술비를 4개 보험사 모두에서 다시 받은 사례</b><small>약 4개월, 수차례 분쟁 끝에 4개 보험사 모두 보상</small></div><span class="ar">→</span></a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224505125997" target="_blank" rel="noopener"><span class="cat">상해 · 장해</span><div><b>척추압박골절 후유장해, 보험사가 장해율을 깎는 3가지 이유와 대응</b><small>압박률 15 · 30 · 50% 기준과 실제 사례</small></div><span class="ar">→</span></a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224503979579" target="_blank" rel="noopener"><span class="cat">상해 · 장해</span><div><b>십자인대파열 후유장해, 1mm가 장해율을 가르는 이유</b><small>동요장해 판정기준과 장해진단서 사례</small></div><span class="ar">→</span></a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224502558450" target="_blank" rel="noopener"><span class="cat">질병 · 진단비</span><div><b>GIST 암진단비, 양성(D13) 진단서가 일반암(C17)으로 바뀐 지급사례</b><small>가입일과 진단일, 두 날짜가 가른 결과</small></div><span class="ar">→</span></a>
+      <a class="post" href="https://blog.naver.com/jcstorying/224501779825" target="_blank" rel="noopener"><span class="cat">질병 · 진단비</span><div><b>뇌경색 진단비, 진단서에 없던 급성 뇌경색 찾아 받은 지급사례</b><small>판독지의 한 줄에서 시작된 진단비</small></div><span class="ar">→</span></a>
     </div>
     <a class="more" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 전체 글 보기 →</a>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>상담 안내</h2>
-    <div class="contact">
-      <p><b>장해 예상 문의, 보험 분쟁이 예상되거나 진행 중인 건</b>은 블로그의 <b>톡톡</b> 또는 댓글로 남겨 주십시오.</p>
-      <p class="hint">예) 척추 · 상하지 골절, 십자인대 파열 수술 등 / 보험사 조사·현장심사 연락, 의료자문 동의 요청, 지급 보류·심사 지연</p>
-      <a class="btn main" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기</a>
+<section class="consult" id="consult">
+  <div class="wrap box">
+    <div class="rv">
+      <p class="sec-head" style="margin:0"><span class="no">06 — CONTACT</span></p>
+      <h2 style="margin-top:10px">결과가 정해지기 전에<br>먼저 이야기해 주십시오.</h2>
+      <p>장해 예상 문의, 보험 분쟁이 예상되거나 진행 중인 건을 상담합니다.</p>
+      <p class="ex">예) 척추 · 상하지 골절, 십자인대 파열 수술 등 / 보험사 조사·현장심사 연락, 의료자문 동의 요청, 지급 보류·심사 지연</p>
     </div>
-  </section>
+    <div class="side rv">
+      <b>블로그로 문의하기</b>
+      <p>네이버 블로그의 톡톡 또는 댓글로 사고 내용을 간단히 남겨 주시면 확인 후 연락드립니다.</p>
+      <a class="btn gold" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기</a>
+      <button class="btn line copy" id="copyBtn" type="button">이 페이지 링크 복사</button>
+    </div>
+  </div>
+</section>
 
-</main>
-
-<footer>광고 책임변호사 : 주형훈 변호사<br>© 손해사정사 양준철</footer>
+<footer>
+  <div class="wrap">
+    <span><b>손해사정사 양준철</b> · 신체손해사정</span>
+    <span>광고 책임변호사 : 주형훈 변호사</span>
+  </div>
+</footer>
 
 <script>
   // 총 경력 연수 자동 계산: 2004년 12월 입사 기준, 매년 12월에 1년씩 늘어남
@@ -220,13 +391,21 @@
     if (years >= 22) document.getElementById("totalYears").textContent = years;
   })();
 
+  // 스크롤하면 내용이 부드럽게 나타남
+  (function () {
+    const els = document.querySelectorAll(".rv");
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("on")); return; }
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("on"); io.unobserve(en.target); } }), { threshold: 0.12 });
+    els.forEach((e) => io.observe(e));
+  })();
+
   // 링크 복사: 카카오톡이나 문자로 붙여넣어 보내기 쉽게
   document.getElementById("copyBtn").addEventListener("click", async (e) => {
     const url = "https://molhay.github.io/";
     try { await navigator.clipboard.writeText(url); }
     catch { const t = document.createElement("textarea"); t.value = url; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
-    e.target.textContent = "복사됨 ✓";
-    setTimeout(() => (e.target.textContent = "링크 복사"), 1800);
+    e.target.textContent = "복사되었습니다";
+    setTimeout(() => (e.target.textContent = "이 페이지 링크 복사"), 1800);
   });
 </script>
 

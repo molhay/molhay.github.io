@@ -99,7 +99,7 @@
   <div class="wrap">
     <p class="role">신체손해사정사</p>
     <h1>양준철</h1>
-    <p class="career">2004년 보험사 입사 때부터 손해사정 한 길<br><b>보험사 보상실무 18년</b></p>
+    <p class="career">2004년 보험사 입사 때부터 손해사정 한 길<br><b>보험사 보상실무 18년 (총 <span id="totalYears">22</span>년)</b></p>
     <div class="btns">
       <a class="btn main" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 바로가기</a>
       <a class="btn sub" href="#posts">최근 사례 보기</a>
@@ -187,6 +187,13 @@
 <footer>광고 책임변호사 : 주형훈 변호사<br>© 손해사정사 양준철</footer>
 
 <script>
+  // 총 경력 연수 자동 계산: 2004년 12월 입사 기준, 매년 12월에 1년씩 늘어남
+  (function () {
+    const now = new Date();
+    const years = now.getFullYear() - 2004 - (now.getMonth() < 11 ? 1 : 0);
+    if (years >= 22) document.getElementById("totalYears").textContent = years;
+  })();
+
   // 링크 복사: 카카오톡이나 문자로 붙여넣어 보내기 쉽게
   document.getElementById("copyBtn").addEventListener("click", async (e) => {
     const url = "https://molhay.github.io/";

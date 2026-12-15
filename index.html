@@ -85,14 +85,14 @@
 
     /* 첫 화면 */
     .hero { background: radial-gradient(ellipse 70% 60% at 78% 30%, rgba(86,140,106,.45) 0%, rgba(35,70,50,0) 70%), linear-gradient(170deg, #2a5039 0%, var(--night) 100%); }
-    .hero > .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 72px; align-items: center; padding-top: 168px; padding-bottom: 96px; }
+    .hero > .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 72px; align-items: center; padding-top: 90px; padding-bottom: 26px; }
     .label { font-family: var(--latin); font-style: italic; font-size: 19px; color: var(--gold); letter-spacing: .4px; display: flex; align-items: center; gap: 16px; }
     .label:after { content: ""; width: 56px; height: 1px; background: var(--gold-line); }
-    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: 50px; line-height: 1.42; letter-spacing: -1.6px; margin-top: 30px; color: #f2ede2; }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: 48px; line-height: 1.4; letter-spacing: -1.6px; margin-top: 20px; color: #f2ede2; }
     .hero h1 em { font-style: normal; color: var(--gold-soft); }
-    .hero .lead { margin-top: 30px; font-size: 17px; line-height: 1.9; color: var(--on-dark-muted); max-width: 540px; }
+    .hero .lead { margin-top: 22px; font-size: 17px; line-height: 1.9; color: var(--on-dark-muted); max-width: 540px; }
     .hero .lead b { color: var(--on-dark); font-weight: 500; }
-    .actions { margin-top: 46px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .actions { margin-top: 32px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 32px; font-size: 15px; font-weight: 500; letter-spacing: .5px; transition: background .3s, color .3s, border-color .3s; cursor: pointer; font-family: inherit; border: 1px solid transparent; }
     .btn.gold { background: var(--gold); color: var(--night); }
     .btn.gold:hover { background: var(--gold-soft); }
@@ -103,21 +103,21 @@
     .textlink { color: var(--on-dark); font-size: 15px; letter-spacing: .3px; border-bottom: 1px solid var(--gold-line); padding-bottom: 4px; transition: border-color .3s, color .3s; }
     .textlink:hover { color: var(--gold-soft); border-color: var(--gold); }
 
-    .portrait { position: relative; justify-self: end; width: 100%; max-width: 260px; }
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 215px; }
     .portrait .frame { position: relative; }
     .portrait .frame:before { content: ""; position: absolute; inset: -14px 14px 14px -14px; border: 1px solid var(--gold-line); z-index: -1; }
     .portrait .photo { aspect-ratio: 17 / 25; overflow: hidden; background: #eef0ef; }
     .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 31% 0; filter: saturate(.85) contrast(1.02); }
-    .portrait figcaption { margin-top: 26px; display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--gold-line); padding-top: 16px; }
+    .portrait figcaption { margin-top: 18px; display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--gold-line); padding-top: 16px; }
     .portrait figcaption b { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: 1px; color: #f2ede2; }
     .portrait figcaption span { font-family: var(--latin); font-style: italic; font-size: 15px; color: var(--gold); }
 
     .facts { border-top: 1px solid var(--gold-line); }
     .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 0; padding-bottom: 0; }
-    .fact { padding: 38px 0 40px 28px; }
+    .fact { padding: 20px 0 22px 28px; }
     .fact + .fact { border-left: 1px solid rgba(197,169,112,.18); }
     .fact:first-child { padding-left: 0; }
-    .fact b { display: block; font-family: var(--latin); font-weight: 500; font-size: 48px; line-height: 1; color: #f2ede2; }
+    .fact b { display: block; font-family: var(--latin); font-weight: 500; font-size: 42px; line-height: 1; color: #f2ede2; }
     .fact b.ko { font-family: var(--serif); font-size: 34px; font-weight: 500; padding-top: 8px; padding-bottom: 6px; }
     .fact b small { font-family: var(--serif); font-size: 17px; margin-left: 4px; color: var(--gold-soft); }
     .fact > span { display: block; margin-top: 12px; font-size: 13.5px; color: var(--on-dark-muted); letter-spacing: .5px; }
@@ -221,6 +221,9 @@
     .card p { margin-top: 14px; color: var(--on-dark-muted); font-size: 15px; line-height: 1.85; }
     .card .btn { width: 100%; margin-top: 32px; position: relative; z-index: 1; }
     .card .btn + .btn { margin-top: 12px; }
+    .btn.kakao { background: #fee500; color: #191919; }
+    .btn.kakao:hover { background: #f5dc00; }
+    .card .btn.gold { background: #03c75a; color: #fff; } .card .btn.gold:hover { background: #02b350; }
 
     footer { background: var(--night); color: #77877d; font-size: 13px; padding: 56px 0 60px; border-top: 1px solid rgba(197,169,112,.18); }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -486,9 +489,10 @@
     </div>
     <div class="card dark rv">
       <p class="label">Consultation</p>
-      <h3>블로그로 문의하기</h3>
-      <p>네이버 블로그의 톡톡 또는 댓글로 사고 내용을 간단히 남겨 주시면 확인 후 연락드립니다.</p>
+      <h3>블로그 · 카카오톡으로 문의하기</h3>
+      <p>네이버 블로그(톡톡 · 댓글)나 카카오톡으로 사고 내용을 간단히 남겨 주시면 확인 후 연락드립니다.</p>
       <a class="btn gold" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기 <span class="ar">→</span></a>
+      <a class="btn kakao" href="https://pf.kakao.com/_dxdbHn/chat" target="_blank" rel="noopener">카카오톡으로 상담하기 <span class="ar">→</span></a>
       <button class="btn ghost" id="copyBtn" type="button">이 페이지 링크 복사</button>
     </div>
   </div>

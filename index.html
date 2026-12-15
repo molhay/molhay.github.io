@@ -33,189 +33,292 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
-      --ink: #14211a;
-      --forest: #10291d;
-      --forest2: #173a29;
-      --green: #2f6b47;
-      --sage: #8fae96;
-      --gold: #b89a5e;
-      --ivory: #f7f4ec;
-      --paper: #fffdf8;
-      --line: #e4dfd2;
-      --muted: #69736c;
+      --night: #1a3527;
+      --forest: #234632;
+      --forest2: #2c573e;
+      --ink: #1b241f;
+      --gold: #c5a970;
+      --gold-soft: #dcc89c;
+      --gold-line: rgba(197,169,112,.32);
+      --ivory: #f4efe4;
+      --paper: #fbf8f1;
+      --stone: #e6dfcf;
+      --muted: #6f756f;
+      --on-dark: #e9e4d8;
+      --on-dark-muted: #98a69c;
       --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
-      --sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      --latin: "Cormorant Garamond", "Noto Serif KR", serif;
+      --sans: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--sans); color: var(--ink); background: var(--ivory); line-height: 1.75; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.8; word-break: keep-all; -webkit-font-smoothing: antialiased; font-size: 16px; letter-spacing: -.1px; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+    img { display: block; max-width: 100%; }
+    br.m { display: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+    .dark { background-color: var(--forest); color: var(--on-dark); position: relative; isolation: isolate; }
+    .dark:before { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .06; pointer-events: none; z-index: -1; }
+    section, header { scroll-margin-top: 76px; }
 
     /* 상단 메뉴 */
-    nav { position: sticky; top: 0; z-index: 10; background: rgba(16,41,29,.94); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(184,154,94,.25); }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-    .brand { font-family: var(--serif); color: #f3efe4; font-size: 17px; letter-spacing: .5px; }
-    .brand em { font-style: normal; color: var(--gold); font-size: 12px; letter-spacing: 3px; margin-left: 10px; font-family: var(--sans); }
-    nav ul { list-style: none; display: flex; gap: 28px; }
-    nav ul a { color: #cdd6cf; font-size: 14px; letter-spacing: .3px; white-space: nowrap; }
-    nav .brand, nav .cta { white-space: nowrap; }
-    section, header { scroll-margin-top: 70px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .4s, border-color .4s, height .4s; border-bottom: 1px solid transparent; }
+    nav.solid { background: rgba(30,60,44,.96); border-bottom-color: var(--gold-line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; transition: height .4s; }
+    nav.solid .wrap { height: 66px; }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--on-dark); white-space: nowrap; }
+    .mono { width: 38px; height: 38px; border: 1px solid var(--gold); display: grid; place-items: center; font-family: var(--latin); font-size: 21px; color: var(--gold); line-height: 1; padding-top: 2px; }
+    .brand b { font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: .5px; display: block; line-height: 1.3; }
+    .brand small { display: block; font-family: var(--latin); font-style: italic; font-size: 13px; color: var(--on-dark-muted); letter-spacing: .4px; line-height: 1.2; }
+    nav ul { list-style: none; display: flex; gap: 34px; }
+    nav ul a { color: #c3cbc4; font-size: 14px; letter-spacing: .4px; white-space: nowrap; position: relative; padding: 4px 0; }
+    nav ul a:after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
     nav ul a:hover { color: #fff; }
-    nav .cta { color: var(--forest); background: var(--gold); font-size: 13.5px; font-weight: 700; padding: 8px 16px; border-radius: 2px; }
+    nav ul a:hover:after { transform: scaleX(1); }
+    nav .cta { color: var(--gold-soft); border: 1px solid var(--gold-line); font-size: 13.5px; padding: 9px 20px; letter-spacing: .6px; white-space: nowrap; transition: background .3s, color .3s; }
+    nav .cta:hover { background: var(--gold); color: var(--night); }
 
     /* 첫 화면 */
-    .hero { background: radial-gradient(ellipse at 85% 20%, #22513a 0%, rgba(34,81,58,0) 55%), linear-gradient(160deg, var(--forest) 0%, #0c2016 100%); color: #f3efe4; overflow: hidden; position: relative; }
-    .hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
-    .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 56px; align-items: center; padding-top: 92px; padding-bottom: 96px; }
-    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 12.5px; letter-spacing: 4px; font-weight: 500; }
-    .eyebrow:before { content: ""; width: 34px; height: 1px; background: var(--gold); }
-    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.38; letter-spacing: -1px; margin-top: 26px; }
-    .hero h1 span { color: #d9c79c; }
-    .hero .lead { margin-top: 26px; font-size: 16.5px; color: #b9c6bd; max-width: 520px; }
-    .hero .lead b { color: #f3efe4; font-weight: 500; }
-    .hero .actions { margin-top: 38px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; font-size: 15px; font-weight: 500; border-radius: 2px; letter-spacing: .2px; transition: background .2s, color .2s; cursor: pointer; font-family: inherit; border: 0; }
-    .btn.gold { background: var(--gold); color: var(--forest); font-weight: 700; }
-    .btn.gold:hover { background: #cbb075; }
-    .btn.line { border: 1px solid rgba(243,239,228,.35); color: #f3efe4; background: transparent; }
-    .btn.line:hover { border-color: var(--gold); color: var(--gold); }
-    .portrait { position: relative; justify-self: end; width: 100%; max-width: 330px; }
-    .portrait .ph { position: relative; }
-    .portrait img { position: relative; display: block; width: 100%; height: auto; filter: saturate(.92); }
-    .portrait figcaption { position: relative; margin-top: 18px; font-family: var(--serif); font-size: 22px; }
-    .portrait figcaption small { display: block; font-family: var(--sans); font-size: 13px; color: var(--sage); letter-spacing: 2px; margin-top: 2px; }
+    .hero { background: radial-gradient(ellipse 70% 60% at 78% 30%, rgba(86,140,106,.45) 0%, rgba(35,70,50,0) 70%), linear-gradient(170deg, #2a5039 0%, var(--night) 100%); }
+    .hero > .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 72px; align-items: center; padding-top: 168px; padding-bottom: 96px; }
+    .label { font-family: var(--latin); font-style: italic; font-size: 19px; color: var(--gold); letter-spacing: .4px; display: flex; align-items: center; gap: 16px; }
+    .label:after { content: ""; width: 56px; height: 1px; background: var(--gold-line); }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: 50px; line-height: 1.42; letter-spacing: -1.6px; margin-top: 30px; color: #f2ede2; }
+    .hero h1 em { font-style: normal; color: var(--gold-soft); }
+    .hero .lead { margin-top: 30px; font-size: 17px; line-height: 1.9; color: var(--on-dark-muted); max-width: 540px; }
+    .hero .lead b { color: var(--on-dark); font-weight: 500; }
+    .actions { margin-top: 46px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 32px; font-size: 15px; font-weight: 500; letter-spacing: .5px; transition: background .3s, color .3s, border-color .3s; cursor: pointer; font-family: inherit; border: 1px solid transparent; }
+    .btn.gold { background: var(--gold); color: var(--night); }
+    .btn.gold:hover { background: var(--gold-soft); }
+    .btn.ghost { border-color: var(--gold-line); color: var(--on-dark); background: transparent; }
+    .btn.ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .btn .ar { font-family: var(--latin); font-size: 18px; line-height: 1; transition: transform .3s; }
+    .btn:hover .ar { transform: translateX(4px); }
+    .textlink { color: var(--on-dark); font-size: 15px; letter-spacing: .3px; border-bottom: 1px solid var(--gold-line); padding-bottom: 4px; transition: border-color .3s, color .3s; }
+    .textlink:hover { color: var(--gold-soft); border-color: var(--gold); }
 
-    /* 경력 숫자 */
-    .facts { background: var(--paper); border-bottom: 1px solid var(--line); }
-    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .fact { padding: 34px 10px 30px; text-align: center; }
-    .fact + .fact { border-left: 1px solid var(--line); }
-    .fact b { display: block; font-family: var(--serif); font-size: 34px; color: var(--forest2); font-weight: 700; line-height: 1.2; }
-    .fact b small { font-size: 17px; margin-left: 2px; }
-    .fact > span { font-size: 13.5px; color: var(--muted); letter-spacing: .3px; }
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 320px; }
+    .portrait .frame { position: relative; }
+    .portrait .frame:before { content: ""; position: absolute; inset: -14px 14px 14px -14px; border: 1px solid var(--gold-line); z-index: -1; }
+    .portrait .photo { aspect-ratio: 17 / 25; overflow: hidden; background: #eef0ef; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 31% 0; filter: saturate(.85) contrast(1.02); }
+    .portrait figcaption { margin-top: 26px; display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--gold-line); padding-top: 16px; }
+    .portrait figcaption b { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: 1px; color: #f2ede2; }
+    .portrait figcaption span { font-family: var(--latin); font-style: italic; font-size: 15px; color: var(--gold); }
 
-    /* 공통 섹션 */
-    section { padding: 104px 0; }
-    .sec-head { margin-bottom: 52px; }
-    .sec-head .no { font-family: var(--serif); color: var(--gold); font-size: 14px; letter-spacing: 3px; }
-    .sec-head h2 { font-family: var(--serif); font-size: 32px; line-height: 1.45; letter-spacing: -.6px; margin-top: 10px; font-weight: 700; }
-    .sec-head p { margin-top: 14px; color: var(--muted); font-size: 16px; max-width: 600px; }
+    .facts { border-top: 1px solid var(--gold-line); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 0; padding-bottom: 0; }
+    .fact { padding: 38px 0 40px 28px; }
+    .fact + .fact { border-left: 1px solid rgba(197,169,112,.18); }
+    .fact:first-child { padding-left: 0; }
+    .fact b { display: block; font-family: var(--latin); font-weight: 500; font-size: 48px; line-height: 1; color: #f2ede2; }
+    .fact b.ko { font-family: var(--serif); font-size: 34px; font-weight: 500; padding-top: 8px; padding-bottom: 6px; }
+    .fact b small { font-family: var(--serif); font-size: 17px; margin-left: 4px; color: var(--gold-soft); }
+    .fact > span { display: block; margin-top: 12px; font-size: 13.5px; color: var(--on-dark-muted); letter-spacing: .5px; }
+
+    /* 공통 */
+    section { padding: 136px 0; }
+    .head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 72px; }
+    .head .label { font-size: 18px; padding-top: 14px; align-self: start; }
+    .head .label:after, .about .body .label:after { display: none; }
+    .about .body .label { font-size: 18px; padding-top: 44px; align-self: start; }
+    .head .label i { font-style: normal; font-family: var(--latin); color: var(--gold); font-size: 15px; letter-spacing: 2px; margin-right: 2px; }
+    .head h2 { font-family: var(--serif); font-weight: 500; font-size: 38px; line-height: 1.5; letter-spacing: -1px; }
+    .head p { margin-top: 18px; color: var(--muted); font-size: 16.5px; max-width: 620px; }
+    .dark .head p { color: var(--on-dark-muted); }
+    .dark .head h2 { color: #f2ede2; }
 
     /* 소개 */
-    .about .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
-    .about .story p { font-size: 16.5px; color: #36423b; }
-    .about .story p + p { margin-top: 18px; }
-    .about .story .sign { margin-top: 30px; font-family: var(--serif); font-size: 18px; color: var(--forest2); }
-    .points { border-top: 1px solid var(--ink); }
-    .point { display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .point i { font-style: normal; font-family: var(--serif); color: var(--gold); font-size: 15px; padding-top: 3px; }
-    .point b { font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
-    .point p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .about { background: var(--paper); }
+    .about .body { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+    .quote { font-family: var(--serif); font-size: 27px; line-height: 1.7; letter-spacing: -.6px; color: var(--forest2); font-weight: 400; position: relative; padding-top: 34px; }
+    .quote:before { content: "\201C"; position: absolute; top: -18px; left: -4px; font-family: var(--latin); font-size: 88px; color: var(--gold); line-height: 1; }
+    .story { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+    .story p { font-size: 16px; color: #48524b; line-height: 1.95; }
+    .sign { margin-top: 44px; display: flex; align-items: center; gap: 18px; font-family: var(--serif); font-size: 17px; color: var(--forest2); }
+    .sign:before { content: ""; width: 40px; height: 1px; background: var(--gold); }
+    .pillars { margin-top: 96px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+    .pillar { padding: 34px 32px 6px 0; }
+    .pillar + .pillar { padding-left: 32px; border-left: 1px solid var(--stone); }
+    .pillar i { font-style: italic; font-family: var(--latin); font-size: 22px; color: var(--gold); }
+    .pillar b { display: block; margin-top: 14px; font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -.4px; }
+    .pillar p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.85; }
 
     /* 업무 분야 */
-    .fields { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .ins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-    .ins span { border: 1px solid var(--forest2); color: var(--forest2); font-size: 14.5px; padding: 8px 18px; border-radius: 40px; font-weight: 500; }
+    .fields { background: var(--ivory); }
+    .ins { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin-bottom: 48px; padding: 22px 0; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
+    .ins .t { font-family: var(--latin); font-style: italic; color: var(--gold); font-size: 17px; margin-right: 26px; }
+    .ins span:not(.t) { font-size: 15.5px; color: var(--forest2); font-weight: 500; }
+    .ins span:not(.t) + span:before { content: "·"; color: var(--gold); margin: 0 16px; font-weight: 700; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .col { background: var(--ivory); padding: 40px 38px 34px; position: relative; }
-    .col.dark { background: var(--forest2); color: #eef0e9; }
-    .col h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; }
-    .col .tag { display: inline-block; margin-top: 10px; font-size: 13px; letter-spacing: 1px; color: var(--gold); }
-    .col ul { list-style: none; margin-top: 24px; border-top: 1px solid rgba(128,128,128,.25); }
-    .col li { padding: 13px 0; border-bottom: 1px solid rgba(128,128,128,.18); font-size: 16px; display: flex; justify-content: space-between; }
-    .col li:after { content: "—"; color: var(--gold); opacity: .7; }
-    .col li.etc { color: var(--muted); font-size: 14.5px; }
-    .col.dark li.etc { color: var(--sage); }
+    .col { padding: 52px 48px 44px; background: var(--paper); border: 1px solid var(--stone); }
+    .col.dark { border-color: transparent; background-color: var(--forest2); }
+    .col .top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .col h3 { font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -.6px; }
+    .col.dark h3 { color: #f2ede2; }
+    .col .tag { font-size: 13px; letter-spacing: .5px; color: var(--muted); }
+    .col.dark .tag { color: var(--gold-soft); border: 1px solid var(--gold-line); padding: 4px 12px; }
+    .col ol { list-style: none; margin-top: 30px; counter-reset: c; }
+    .col li { counter-increment: c; display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 15px 0; border-top: 1px solid rgba(128,128,128,.2); font-size: 16.5px; }
+    .col li:last-child { border-bottom: 1px solid rgba(128,128,128,.2); }
+    .col li:before { content: counter(c, decimal-leading-zero); font-family: var(--latin); font-size: 16px; color: var(--gold); }
+    .col li.etc { color: var(--muted); font-size: 15px; }
+    .col.dark li.etc { color: var(--on-dark-muted); }
 
-    /* 이런 때 */
-    .when .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .when .card { background: var(--paper); padding: 34px 30px 32px; }
-    .when .card .k { font-family: var(--serif); color: var(--gold); font-size: 13px; letter-spacing: 2px; }
-    .when .card b { display: block; margin-top: 12px; font-size: 18px; letter-spacing: -.3px; line-height: 1.5; }
-    .when .card p { margin-top: 10px; color: var(--muted); font-size: 14.8px; }
-    .note { margin-top: 26px; font-size: 14.5px; color: var(--muted); padding-left: 16px; border-left: 2px solid var(--gold); }
+    /* 상담이 필요한 때 */
+    .when { background: var(--paper); }
+    .rows { border-top: 1px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 220px 340px 1fr; gap: 40px; padding: 34px 0; border-bottom: 1px solid var(--stone); position: relative; transition: background .35s; }
+    .row:before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--gold); transition: width .5s; }
+    .row:hover:before { width: 100%; }
+    .row .k { font-family: var(--latin); font-style: italic; font-size: 20px; color: var(--gold); }
+    .row b { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -.5px; line-height: 1.55; }
+    .row p { color: var(--muted); font-size: 15.5px; line-height: 1.85; }
+    .note { margin-top: 40px; margin-left: 260px; font-size: 14.5px; color: var(--muted); }
+    .note:before { content: "※ "; color: var(--gold); }
 
     /* 진행 절차 */
-    .process { background: var(--forest); color: #eef0e9; }
-    .process .sec-head p { color: #a9b8ae; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
-    .step { padding: 0 26px 0 0; position: relative; }
-    .step .n { font-family: var(--serif); font-size: 46px; color: var(--gold); line-height: 1; opacity: .9; }
-    .step .bar { height: 1px; background: rgba(184,154,94,.4); margin: 22px 0 22px; }
-    .step b { font-size: 18px; font-weight: 700; }
-    .step p { margin-top: 10px; color: #a9b8ae; font-size: 14.8px; }
-    .process .foot { margin-top: 48px; font-size: 14.5px; color: #a9b8ae; }
+    .process { background: linear-gradient(180deg, var(--forest) 0%, #1b3829 100%); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    .steps:before { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 1px; background: var(--gold-line); }
+    .step { padding-right: 36px; }
+    .step .n { font-family: var(--latin); font-size: 54px; font-weight: 500; color: var(--gold); line-height: 1; height: 54px; }
+    .step .dot { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); margin: 6px 0 34px; outline: 6px solid var(--forest); }
+    .step b { font-family: var(--serif); font-size: 19px; font-weight: 500; color: #f2ede2; }
+    .step p { margin-top: 12px; color: var(--on-dark-muted); font-size: 15px; line-height: 1.85; }
+    .process .foot { margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(197,169,112,.18); font-size: 14.5px; color: var(--on-dark-muted); }
 
-    /* 글 */
+    /* 칼럼 */
+    .column { background: var(--ivory); }
     .posts { border-top: 1px solid var(--ink); }
-    .post { display: grid; grid-template-columns: 120px 1fr 30px; gap: 20px; align-items: center; padding: 24px 4px; border-bottom: 1px solid var(--line); transition: padding .2s, background .2s; }
-    .post:hover { background: var(--paper); padding-left: 14px; }
-    .post .cat { font-size: 13px; color: var(--green); letter-spacing: .5px; }
-    .post b { font-size: 17px; font-weight: 500; line-height: 1.55; display: block; }
-    .post small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
-    .post .ar { color: var(--gold); font-size: 18px; text-align: right; }
-    .more { display: inline-block; margin-top: 28px; font-size: 15px; color: var(--forest2); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+    .post { display: grid; grid-template-columns: 220px 1fr 40px; gap: 40px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--stone); transition: background .35s; }
+    .post .cat { font-size: 13.5px; color: var(--forest2); letter-spacing: .4px; }
+    .post .cat:before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); margin-right: 12px; vertical-align: 2px; }
+    .post b { font-family: var(--serif); font-size: 18.5px; font-weight: 500; line-height: 1.6; letter-spacing: -.4px; display: block; transition: color .3s; }
+    .post small { display: block; color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+    .post .ar { font-family: var(--latin); color: var(--gold); font-size: 24px; text-align: right; transition: transform .3s; }
+    .post:hover b { color: #3c6a50; }
+    .post:hover .ar { transform: translateX(6px); }
+    .more { display: inline-flex; gap: 10px; margin-top: 40px; margin-left: 260px; font-size: 15px; color: var(--forest2); border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
 
-    /* 상담 */
-    .consult { background: var(--paper); border-top: 1px solid var(--line); }
-    .consult .box { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
-    .consult h2 { font-family: var(--serif); font-size: 32px; line-height: 1.45; letter-spacing: -.6px; }
-    .consult p { margin-top: 18px; color: #36423b; font-size: 16px; }
-    .consult .ex { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
-    .consult .side { background: var(--forest2); color: #eef0e9; padding: 38px 34px; }
-    .consult .side b { font-family: var(--serif); font-size: 20px; }
-    .consult .side p { color: #a9b8ae; font-size: 14.5px; margin-top: 10px; }
-    .consult .side .btn { margin-top: 24px; width: 100%; justify-content: center; }
-    .consult .side .copy { margin-top: 10px; width: 100%; justify-content: center; }
+    /* 상담 안내 */
+    .consult { background: var(--paper); }
+    .consult .box { display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; align-items: center; }
+    .consult h2 { font-family: var(--serif); font-weight: 500; font-size: 38px; line-height: 1.5; letter-spacing: -1px; margin-top: 22px; }
+    .consult .txt { margin-top: 24px; color: #48524b; font-size: 16.5px; }
+    .consult .ex { margin-top: 18px; font-size: 14.5px; color: var(--muted); line-height: 1.9; padding-left: 18px; border-left: 1px solid var(--gold); }
+    .card { padding: 54px 48px; position: relative; }
+    .card:after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(197,169,112,.22); pointer-events: none; }
+    .card .label { font-size: 17px; }
+    .card .label:after { display: none; }
+    .card h3 { margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: 24px; color: #f2ede2; }
+    .card p { margin-top: 14px; color: var(--on-dark-muted); font-size: 15px; line-height: 1.85; }
+    .card .btn { width: 100%; margin-top: 32px; position: relative; z-index: 1; }
+    .card .btn + .btn { margin-top: 12px; }
 
-    footer { background: #0c2016; color: #7f9186; font-size: 13px; padding: 40px 0 46px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    footer b { color: #cdd6cf; font-weight: 500; }
+    footer { background: var(--night); color: #77877d; font-size: 13px; padding: 56px 0 60px; border-top: 1px solid rgba(197,169,112,.18); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    footer .brand b { font-size: 15px; }
+    footer .info { text-align: right; line-height: 1.9; }
 
-    /* 스크롤 시 부드럽게 등장 */
-    .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    /* 스크롤 시 등장 */
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
     .rv.on { opacity: 1; transform: none; }
+    .hero .rv { transition-delay: .1s; }
+    .hero .rv.d2 { transition-delay: .3s; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 
-    @media (max-width: 1100px) {
-      .brand em { display: none; }
-      nav ul { gap: 20px; }
+    @media (max-width: 1080px) {
+      nav ul { gap: 24px; }
+      .head, .about .body { grid-template-columns: 170px 1fr; }
+      .row { grid-template-columns: 170px 1fr; }
+      .row p { grid-column: 2; margin-top: -26px; }
+      .post { grid-template-columns: 170px 1fr 30px; }
+      .note, .more { margin-left: 210px; }
     }
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       nav ul { display: none; }
     }
     @media (max-width: 860px) {
-      .hero .wrap { grid-template-columns: 1fr; gap: 44px; padding-top: 60px; padding-bottom: 70px; }
-      .portrait { justify-self: start; max-width: 230px; margin-left: 16px; }
-      .hero h1 { font-size: 32px; }
-      .facts .wrap { grid-template-columns: repeat(2, 1fr); }
-      .fact:nth-child(3) { border-left: 0; }
-      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
-      section { padding: 72px 0; }
-      .sec-head h2, .consult h2 { font-size: 26px; }
-      .about .wrap, .cols, .consult .box { grid-template-columns: 1fr; gap: 36px; }
-      .when .grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; row-gap: 44px; }
-      .post { grid-template-columns: 1fr 24px; gap: 6px 14px; }
+      .wrap { padding: 0 26px; }
+      nav .wrap { height: 68px; }
+      .hero > .wrap { grid-template-columns: 1fr; gap: 56px; padding-top: 120px; padding-bottom: 40px; }
+      .facts .wrap { padding-top: 0; padding-bottom: 0; }
+      .portrait { justify-self: start; max-width: 250px; margin-left: 14px; }
+      .hero h1 { font-size: 34px; letter-spacing: -1px; }
+      .facts .wrap { grid-template-columns: 1fr 1fr; }
+      .fact, .fact:first-child { padding: 28px 0 28px 22px; }
+      .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .fact:nth-child(n+3) { border-top: 1px solid rgba(197,169,112,.18); }
+      .fact b { font-size: 40px; }
+      section { padding: 88px 0; }
+      .head, .about .body { grid-template-columns: 1fr; gap: 14px; margin-bottom: 48px; }
+      .about .body { margin-bottom: 0; }
+      .head h2, .consult h2 { font-size: 28px; }
+      .quote { font-size: 21px; }
+      .story { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+      .pillars { grid-template-columns: 1fr; margin-top: 64px; }
+      .pillar, .pillar + .pillar { padding: 28px 0 24px; border-left: 0; border-bottom: 1px solid var(--stone); }
+      .cols, .consult .box { grid-template-columns: 1fr; gap: 24px; }
+      .consult .box { gap: 48px; }
+      .col { padding: 38px 26px 30px; }
+      .row { grid-template-columns: 1fr; gap: 6px; padding: 28px 0; }
+      .row p { grid-column: auto; margin-top: 4px; }
+      .note, .more { margin-left: 0; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 56px; }
+      .steps:before { display: none; }
+      .post { grid-template-columns: 1fr 24px; gap: 8px 16px; padding: 26px 0; }
       .post .cat { grid-column: 1 / -1; }
-      .col { padding: 32px 26px 28px; }
+      .card { padding: 44px 32px; }
+      footer .info { text-align: left; }
     }
     @media (max-width: 480px) {
       .wrap { padding: 0 22px; }
-      .hero h1 { font-size: 28px; }
+      .brand small { display: none; }
+      .hero h1 { font-size: 30px; }
+      br.m { display: inline; }
+      .hero .lead { font-size: 16px; }
       .steps { grid-template-columns: 1fr; }
-      .brand em { display: none; }
+      .ins span:not(.t) + span:before { margin: 0 10px; }
+      .ins .t { width: 100%; }
     }
+
+    /* 밝은 바탕 버전 */
+    header.dark, section.dark { color: #2b3a31; }
+    header.dark:before, section.dark:before { opacity: .025; }
+    .hero { background: linear-gradient(170deg, #faf7f0 0%, #f1ebde 100%); }
+    .process { background: #f7f3ea; }
+    .hero h1, .portrait figcaption b, .fact b, .process .head h2, .step b { color: #1f3d2c; }
+    .hero h1 em { color: #8f6a28; }
+    .hero .lead, .fact > span, .process .head p, .step p, .process .foot { color: #5f6b63; }
+    .hero .lead b, .hero .textlink { color: #1f3d2c; }
+    .label, .portrait figcaption span, .step .n, .fact b small, .head .label i { color: #a5803a; }
+    .step .dot { outline-color: #f7f3ea; }
+    .portrait .frame:before { border-color: rgba(165,128,58,.45); }
+    nav .brand { color: #1f3d2c; } nav .brand small { color: #7b8a81; }
+    nav ul a { color: #41544a; } nav ul a:hover { color: #1f3d2c; }
+    nav .cta { color: #8a6a2c; border-color: rgba(165,128,58,.5); }
+    nav.solid { background: rgba(255,255,255,.96); border-bottom-color: rgba(165,128,58,.3); }
+    .btn.gold { background: #1f3d2c; color: #f4efe4; } .btn.gold:hover { background: #2c573e; }
+
+    /* 그레이 톤 */
+    :root { --ivory: #eeeeec; --paper: #f7f7f5; --stone: #dcdcd8; }
+    .hero { background: linear-gradient(170deg, #f6f6f4 0%, #e9e9e6 100%); }
+    .process { background: #f1f1ef; } .step .dot { outline-color: #f1f1ef; }
+    .col { background: #fafaf9; }
   </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">양준철 손해사정사<em>BODILY INJURY ADJUSTER</em></a>
+    <a class="brand" href="#top"><span class="mono">Y</span><span><b>양준철 손해사정사</b><small>Bodily Injury Claims Adjuster</small></span></a>
     <ul>
       <li><a href="#about">소개</a></li>
       <li><a href="#fields">업무 분야</a></li>
@@ -227,69 +330,69 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero dark" id="top">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">신체손해사정사</p>
-      <h1>보험사의 심사 기준을<br>18년 동안 안에서 다뤘습니다.<br><span>이제는 피해자 쪽에서 봅니다.</span></h1>
-      <p class="lead"><b>2004년 보험사 입사 때부터 손해사정 한 길.</b> 사망 · 장해 · 진단비처럼 결과가 큰 사고일수록, 보험사가 어디를 먼저 보는지 아는 사람이 처음부터 함께해야 합니다.</p>
+    <div class="rv">
+      <p class="label">Since 2004</p>
+      <h1>보험사의 논리를<br class="m"> 아는 사람이<br><em>고객 편에 섭니다.</em></h1>
+      <p class="lead"><b>DB손해보험 출신 · 2004년부터 손해사정 한 길.</b> 법무법인 소속 손해사정사 양준철입니다. 사망 · 장해 · 진단비처럼 결과가 큰 사고일수록, 보험사가 어디를 먼저 보는지 아는 사람이 처음부터 함께해야 합니다.</p>
       <div class="actions">
-        <a class="btn gold" href="#consult">상담 안내 보기</a>
-        <a class="btn line" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 칼럼 →</a>
+        <a class="btn gold" href="#consult">상담 안내 보기 <span class="ar">→</span></a>
+        <a class="textlink" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그 칼럼 읽기</a>
       </div>
     </div>
-    <figure class="portrait">
-      <div class="ph"><img src="profile.png" alt="손해사정사 양준철" width="378" height="378"></div>
-      <figcaption>양준철<small>손해사정사</small></figcaption>
+    <figure class="portrait rv d2">
+      <div class="frame"><div class="photo"><img src="profile.png" alt="손해사정사 양준철" width="378" height="378"></div></div>
+      <figcaption><b>양준철</b><span>Claims Adjuster</span></figcaption>
     </figure>
+  </div>
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>2004</b><span>손해사정 시작</span></div>
+      <div class="fact"><b>18<small>년</small></b><span>보험사 보상실무</span></div>
+      <div class="fact"><b><span id="totalYears">22</span><small>년</small></b><span>총 손해사정 경력</span></div>
+      <div class="fact"><b class="ko">신체</b><span>손해사정</span></div>
+    </div>
   </div>
 </header>
 
-<div class="facts">
-  <div class="wrap">
-    <div class="fact"><b>2004</b><span>손해사정 시작</span></div>
-    <div class="fact"><b>18<small>년</small></b><span>보험사 보상실무</span></div>
-    <div class="fact"><b><span id="totalYears">22</span><small>년</small></b><span>총 손해사정 경력</span></div>
-    <div class="fact"><b>신체</b><span>손해사정 전문</span></div>
-  </div>
-</div>
-
 <section class="about" id="about">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="no">01 — ABOUT</p>
-      <h2>심사하던 사람이,<br>이제 청구하는 쪽에 섭니다.</h2>
-    </div>
-    <div class="rv">
-      <div class="story">
-        <p>보험사 보상 담당자로 일한 18년 동안, 같은 사고가 서류 한 장 차이로 다르게 끝나는 장면을 수없이 봤습니다. 보험금은 다친 정도만으로 정해지지 않고, 그 사실이 서류와 의학적 근거로 어떻게 남았는지에 따라 달라집니다.</p>
-        <p>그래서 사건을 맡으면 처음부터 끝까지 직접 봅니다. 의무기록과 약관을 함께 놓고, 보험사가 문제 삼을 부분을 먼저 짚은 뒤 청구를 시작합니다.</p>
+    <div class="body rv">
+      <p class="label"><span><i>I.</i> About</span></p>
+      <div>
+        <p class="quote">보험사 보상 담당자로 일한 18년 동안, 같은 사고가 서류 한 장 차이로 다르게 끝나는 장면을 수없이 봤습니다.</p>
+        <div class="story">
+          <p>보험금은 다친 정도만으로 정해지지 않습니다. 그 사실이 서류와 의학적 근거로 어떻게 남았는지에 따라 달라집니다.</p>
+          <p>그래서 사건을 맡으면 처음부터 끝까지 직접 봅니다. 의무기록과 약관을 함께 놓고, 보험사가 문제 삼을 부분을 먼저 짚은 뒤 청구를 시작합니다.</p>
+        </div>
         <p class="sign">손해사정사 양준철</p>
       </div>
-      <div class="points" style="margin-top:40px">
-        <div class="point"><i>i.</i><div><b>보험사 실무를 아는 시선</b><p>심사 단계에서 무엇이 지급 보류와 삭감의 이유가 되는지 경험으로 압니다.</p></div></div>
-        <div class="point"><i>ii.</i><div><b>의학 자료 중심의 접근</b><p>진단서, 영상 판독지, 의무기록에서 근거를 찾아 손해사정서로 정리합니다.</p></div></div>
-        <div class="point"><i>iii.</i><div><b>한 사람이 끝까지</b><p>상담한 손해사정사가 자료 검토부터 결과 안내까지 직접 맡습니다.</p></div></div>
-      </div>
+    </div>
+    <div class="pillars rv">
+      <div class="pillar"><i>i.</i><b>보험사 실무를 아는 시선</b><p>심사 단계에서 무엇이 지급 보류와 삭감의 이유가 되는지 경험으로 압니다.</p></div>
+      <div class="pillar"><i>ii.</i><b>의학 자료 중심의 접근</b><p>진단서, 영상 판독지, 의무기록에서 근거를 찾아 손해사정서로 정리합니다.</p></div>
+      <div class="pillar"><i>iii.</i><b>한 사람이 끝까지</b><p>상담한 손해사정사가 자료 검토부터 결과 안내까지 직접 맡습니다.</p></div>
     </div>
   </div>
 </section>
 
 <section class="fields" id="fields">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="no">02 — PRACTICE</p>
-      <h2>업무 분야</h2>
-      <p>사람의 몸에 생긴 손해, 신체손해사정을 다룹니다.</p>
+    <div class="head rv">
+      <p class="label"><span><i>II.</i> Practice</span></p>
+      <div>
+        <h2>업무 분야</h2>
+        <p>사람의 몸에 생긴 손해, 신체손해사정을 다룹니다.</p>
+      </div>
     </div>
     <div class="ins rv">
-      <span>개인보험 (상해 · 질병 · 운전자)</span><span>자동차보험 (대인)</span><span>산재사고</span><span>근재보험</span><span>배상책임보험</span>
+      <span class="t">Insurance</span><span>개인보험 (상해 · 질병 · 운전자)</span><span>자동차보험 (대인)</span><span>산재사고</span><span>근재보험</span><span>배상책임보험</span>
     </div>
     <div class="cols">
       <div class="col dark rv">
-        <h3>상해 사고</h3>
-        <span class="tag">개인 · 자동차 · 산재 · 근재 · 배상</span>
-        <ul>
+        <div class="top"><h3>상해 사고</h3><span class="tag">개인 · 자동차 · 산재 · 근재 · 배상</span></div>
+        <ol>
           <li>사망</li>
           <li>장해</li>
           <li>척추 골절</li>
@@ -297,18 +400,17 @@
           <li>십자인대 파열</li>
           <li>신경손상 · 추상장해 · 절단</li>
           <li class="etc">기타 분쟁건</li>
-        </ul>
+        </ol>
       </div>
       <div class="col rv">
-        <h3>질병 사고</h3>
-        <span class="tag">개인보험</span>
-        <ul>
+        <div class="top"><h3>질병 사고</h3><span class="tag">개인보험</span></div>
+        <ol>
           <li>사망</li>
           <li>장해</li>
           <li>암 · 뇌 · 심장 진단비 및 수술비</li>
           <li>고지의무 위반</li>
           <li class="etc">기타 분쟁건</li>
-        </ul>
+        </ol>
       </div>
     </div>
   </div>
@@ -316,45 +418,49 @@
 
 <section class="when" id="when">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="no">03 — WHEN</p>
+    <div class="head rv">
+      <p class="label"><span><i>III.</i> When</span></p>
       <h2>이런 연락을 받으셨다면,<br>답하기 전에 먼저 확인하십시오.</h2>
     </div>
-    <div class="grid rv">
-      <div class="card"><span class="k">CASE A</span><b>장해가 남을 것 같은 부상</b><p>척추 · 상하지 골절, 십자인대 파열 수술 등. 장해 진단 시기와 평가 방법에 따라 결과가 달라집니다.</p></div>
-      <div class="card"><span class="k">CASE B</span><b>보험사 조사 · 현장심사 연락</b><p>조사자가 방문하거나 병원 기록을 요청하는 단계라면, 진행 방향을 미리 점검할 때입니다.</p></div>
-      <div class="card"><span class="k">CASE C</span><b>의료자문 동의서 요청</b><p>동의서에 서명하기 전에 어떤 내용을 자문하려는지부터 확인하는 것이 좋습니다.</p></div>
-      <div class="card"><span class="k">CASE D</span><b>지급 보류 · 심사 지연</b><p>안내 없이 심사가 길어진다면 보험사가 문제 삼는 지점이 있다는 뜻일 수 있습니다.</p></div>
-      <div class="card"><span class="k">CASE E</span><b>진단비 · 수술비 해당 여부 분쟁</b><p>암 · 뇌 · 심장 진단비, 수술비 등급처럼 코드와 기준 해석이 엇갈리는 경우입니다.</p></div>
-      <div class="card"><span class="k">CASE F</span><b>고지의무 위반 통보</b><p>계약 해지나 부지급 안내를 받았다면 통보 내용과 가입 당시 사정을 함께 살펴야 합니다.</p></div>
+    <div class="rows rv">
+      <div class="row"><span class="k">Case A</span><b>장해가 남을 것 같은 부상</b><p>척추 · 상하지 골절, 십자인대 파열 수술 등. 장해 진단 시기와 평가 방법에 따라 결과가 달라집니다.</p></div>
+      <div class="row"><span class="k">Case B</span><b>보험사 조사 · 현장심사 연락</b><p>조사자가 방문하거나 병원 기록을 요청하는 단계라면, 진행 방향을 미리 점검할 때입니다.</p></div>
+      <div class="row"><span class="k">Case C</span><b>의료자문 동의서 요청</b><p>동의서에 서명하기 전에 어떤 내용을 자문하려는지부터 확인하는 것이 좋습니다.</p></div>
+      <div class="row"><span class="k">Case D</span><b>지급 보류 · 심사 지연</b><p>안내 없이 심사가 길어진다면 보험사가 문제 삼는 지점이 있다는 뜻일 수 있습니다.</p></div>
+      <div class="row"><span class="k">Case E</span><b>진단비 · 수술비 해당 여부 분쟁</b><p>암 · 뇌 · 심장 진단비, 수술비 등급처럼 코드와 기준 해석이 엇갈리는 경우입니다.</p></div>
+      <div class="row"><span class="k">Case F</span><b>고지의무 위반 통보</b><p>계약 해지나 부지급 안내를 받았다면 통보 내용과 가입 당시 사정을 함께 살펴야 합니다.</p></div>
     </div>
     <p class="note rv">이미 거절이나 지급으로 종결된 건은 진행이 어려울 수 있습니다. 분쟁이 예상되거나 진행 중일 때 상담하시는 것이 좋습니다.</p>
   </div>
 </section>
 
-<section class="process" id="process">
+<section class="process dark" id="process">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="no">04 — PROCESS</p>
-      <h2>진행 절차</h2>
-      <p>사건마다 필요한 단계는 다르지만, 큰 흐름은 이렇습니다.</p>
+    <div class="head rv">
+      <p class="label"><span><i>IV.</i> Process</span></p>
+      <div>
+        <h2>진행 절차</h2>
+        <p>사건마다 필요한 단계는 다르지만, 큰 흐름은 이렇습니다.</p>
+      </div>
     </div>
     <div class="steps rv">
-      <div class="step"><div class="n">01</div><div class="bar"></div><b>상담 · 사전 검토</b><p>사고 경위와 가입 보험을 듣고, 진행이 가능한 건인지 먼저 판단합니다.</p></div>
-      <div class="step"><div class="n">02</div><div class="bar"></div><b>자료 확인</b><p>의무기록, 영상 판독지, 약관을 확인하고 부족한 자료를 보완합니다.</p></div>
-      <div class="step"><div class="n">03</div><div class="bar"></div><b>손해사정서 작성 · 청구</b><p>근거를 정리한 손해사정서로 보험사에 청구합니다.</p></div>
-      <div class="step"><div class="n">04</div><div class="bar"></div><b>심사 대응 · 결과 안내</b><p>보험사 회신과 추가 요청에 대응하고, 결과를 안내해 드립니다.</p></div>
+      <div class="step"><div class="n">01</div><div class="dot"></div><b>상담 · 사전 검토</b><p>사고 경위와 가입 보험을 듣고, 진행이 가능한 건인지 먼저 판단합니다.</p></div>
+      <div class="step"><div class="n">02</div><div class="dot"></div><b>자료 확인</b><p>의무기록, 영상 판독지, 약관을 확인하고 부족한 자료를 보완합니다.</p></div>
+      <div class="step"><div class="n">03</div><div class="dot"></div><b>손해사정서 작성 · 청구</b><p>근거를 정리한 손해사정서로 보험사에 청구합니다.</p></div>
+      <div class="step"><div class="n">04</div><div class="dot"></div><b>심사 대응 · 결과 안내</b><p>보험사 회신과 추가 요청에 대응하고, 결과를 안내해 드립니다.</p></div>
     </div>
     <p class="foot rv">합의가 필요한 사건은 변호사(법무법인) 위임으로 진행합니다.</p>
   </div>
 </section>
 
-<section id="posts">
+<section class="column" id="posts">
   <div class="wrap">
-    <div class="sec-head rv">
-      <p class="no">05 — COLUMN</p>
-      <h2>현장 칼럼</h2>
-      <p>네이버 블로그에 정리한 사례와 기준입니다.</p>
+    <div class="head rv">
+      <p class="label"><span><i>V.</i> Column</span></p>
+      <div>
+        <h2>현장 칼럼</h2>
+        <p>네이버 블로그에 정리한 사례와 기준입니다.</p>
+      </div>
     </div>
     <div class="posts rv">
       <!-- POSTS:START (자동 갱신 영역: .github/scripts/update_posts.py) -->
@@ -364,32 +470,34 @@
       <a class="post" href="https://blog.naver.com/jcstorying/224511610949" target="_blank" rel="noopener"><span class="cat">질병(진단·수술)</span><div><b>심근경색 수술비, &quot;풍선 시술엔 수술비 준 적 없다&quot;던 보험사가 결국 지급한 사례</b><small>&quot;스텐트는 인정해도, 이 시술로 수술비를 준 적은 없습니다.&quot; 보험사가 회사 규정이라며 버티자, 고객 대…</small></div><span class="ar">→</span></a>
       <a class="post" href="https://blog.naver.com/jcstorying/224508566029" target="_blank" rel="noopener"><span class="cat">질병(진단·수술)</span><div><b>대장용종 고도이형성 유사암 진단비, 주치의가 진단서를 바꿔주지 않았는데도 지급된 사례</b><small>진단서에는 끝까지 &#x27;양성 신생물&#x27;이라고 적혀 있었고, 주치의는 진단서를 바꿔줄 수 없다고 했습니다.</small></div><span class="ar">→</span></a>
       <!-- POSTS:END -->
+
     </div>
-    <a class="more" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 전체 글 보기 →</a>
+    <a class="more" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 전체 글 보기 <span>→</span></a>
   </div>
 </section>
 
 <section class="consult" id="consult">
   <div class="wrap box">
     <div class="rv">
-      <p class="sec-head" style="margin:0"><span class="no">06 — CONTACT</span></p>
-      <h2 style="margin-top:10px">결과가 정해지기 전에<br>먼저 이야기해 주십시오.</h2>
-      <p>장해 예상 문의, 보험 분쟁이 예상되거나 진행 중인 건을 상담합니다.</p>
-      <p class="ex">예) 척추 · 상하지 골절, 십자인대 파열 수술 등 / 보험사 조사·현장심사 연락, 의료자문 동의 요청, 지급 보류·심사 지연</p>
+      <p class="label"><span><i>VI.</i> Contact</span></p>
+      <h2>결과가 정해지기 전에<br>먼저 이야기해 주십시오.</h2>
+      <p class="txt">장해 예상 문의, 보험 분쟁이 예상되거나 진행 중인 건을 상담합니다.</p>
+      <p class="ex">예) 척추 · 상하지 골절, 십자인대 파열 수술 등<br>보험사 조사 · 현장심사 연락, 의료자문 동의 요청, 지급 보류 · 심사 지연</p>
     </div>
-    <div class="side rv">
-      <b>블로그로 문의하기</b>
+    <div class="card dark rv">
+      <p class="label">Consultation</p>
+      <h3>블로그로 문의하기</h3>
       <p>네이버 블로그의 톡톡 또는 댓글로 사고 내용을 간단히 남겨 주시면 확인 후 연락드립니다.</p>
-      <a class="btn gold" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기</a>
-      <button class="btn line copy" id="copyBtn" type="button">이 페이지 링크 복사</button>
+      <a class="btn gold" href="https://blog.naver.com/jcstorying" target="_blank" rel="noopener">블로그에서 상담 남기기 <span class="ar">→</span></a>
+      <button class="btn ghost" id="copyBtn" type="button">이 페이지 링크 복사</button>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span><b>손해사정사 양준철</b> · 신체손해사정</span>
-    <span>광고 책임변호사 : 주형훈 변호사</span>
+    <a class="brand" href="#top"><span class="mono">Y</span><span><b>손해사정사 양준철</b><small>Bodily Injury Claims Adjuster</small></span></a>
+    <div class="info">신체손해사정 · 상해 · 질병 · 자동차(대인) · 산재 · 근재 · 배상책임<br>광고 책임변호사 : 주형훈 변호사</div>
   </div>
 </footer>
 
@@ -399,6 +507,13 @@
     const now = new Date();
     const years = now.getFullYear() - 2004 - (now.getMonth() < 11 ? 1 : 0);
     if (years >= 22) document.getElementById("totalYears").textContent = years;
+  })();
+
+  // 스크롤하면 상단 메뉴에 배경이 생김
+  (function () {
+    const nav = document.getElementById("nav");
+    const set = () => nav.classList.toggle("solid", window.scrollY > 40);
+    set(); window.addEventListener("scroll", set, { passive: true });
   })();
 
   // 스크롤하면 내용이 부드럽게 나타남
@@ -411,11 +526,12 @@
 
   // 링크 복사: 카카오톡이나 문자로 붙여넣어 보내기 쉽게
   document.getElementById("copyBtn").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
     const url = "https://molhay.github.io/";
     try { await navigator.clipboard.writeText(url); }
     catch { const t = document.createElement("textarea"); t.value = url; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
-    e.target.textContent = "복사되었습니다";
-    setTimeout(() => (e.target.textContent = "이 페이지 링크 복사"), 1800);
+    b.textContent = "복사되었습니다";
+    setTimeout(() => (b.textContent = "이 페이지 링크 복사"), 1800);
   });
 </script>
 

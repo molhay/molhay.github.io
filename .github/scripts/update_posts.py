@@ -1,4 +1,4 @@
-"""네이버 블로그 RSS에서 최신 공개 글 5개를 읽어 index.html의 '현장 칼럼' 목록을 갱신합니다.
+"""네이버 블로그 RSS에서 최신 공개 글 10개를 읽어 index.html의 '현장 칼럼' 목록을 갱신합니다.
 
 - 이미 홈페이지에 있는 글(같은 글 번호)은 그 줄을 그대로 둡니다.
   그래서 손으로 다듬은 분류·설명 문구는 지워지지 않습니다.
@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 RSS_URL = "https://rss.blog.naver.com/jcstorying.xml"
 PAGE = "index.html"
-COUNT = 5
+COUNT = 10
 START = re.compile(r"(<!-- POSTS:START[^>]*-->\n)(.*?)(\s*<!-- POSTS:END -->)", re.S)
 INDENT = "      "
 
